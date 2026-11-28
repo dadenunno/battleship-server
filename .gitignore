@@ -66,3 +66,29 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio - временные файлы
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# IntelliSense
+*.ipch
+ipch/
+
+# Сборка и логи
+Debug/
+Release/
+x64/
+x86/
+*.exe
+*.obj
+*.ilk
+*.pdb
+*.lib
+*.tlog
+*.log
+*.lastbuildstate
+*.recipe
+*.opendb
