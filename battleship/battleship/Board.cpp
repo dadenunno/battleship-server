@@ -1,39 +1,76 @@
 #include "Board.h"
 
-//bool Board::place_ship(int x, int y, int size, bool horizontal) {
-//	bool isPlace{ true };
-//
-//	if (grid[x][y] == 'S') {
-//		isPlace = false;
-//	}
-//	else {
-//		if (horizontal) {
-//			for (int i = x + 1; i < x + size && isPlace; ++i) {
-//				for (int j = y; j < y + size && isPlace; ++j) {
-//					if (grid[i][j] == 'S') {
-//						isPlace = false;
-//					}
-//				}
-//			}
-//		}
-//		else {
-//			for (int i = x + 1; i < x + size && isPlace; ++i) {
-//				for (int j = y; j < y + size && isPlace; ++j) {
-//					if (grid[i][j] == 'S') {
-//						isPlace = false;
-//					}
-//				}
-//			}
-//		}
-//	}
-//
-//	return isPlace;
-//}
+bool Board::canPlace(int x, int y, int size, bool horizontal) const {
+	bool isPlace{ true };
+	int dir{ horizontal ? x : y };
 
-void Board::print() {
+	// неверные координаты
+	if (x < 0 || y < 0 || size > 4 || size < 1 || x >= BOARD_SIZE || y >= BOARD_SIZE) {
+		isPlace = false; 
+	}
+
+	// корабль вылазеет за границу
+	else if (dir + size > BOARD_SIZE) {
+		isPlace = false;
+	}
+
+	// уже есть корабль 
+	// или рядом уже есть корабль
+	else {
+		for (int i = 0; i < size && isPlace; ++i) { // каждая клетка корабля
+			// выбираем, что двигать: px, if horizontal = true, else py
+			int px{ horizontal ? (x + i) : x }; 
+			int py{ horizontal ? y : (y + i) }; 
+
+			for (int dx = -1; dx <= 1; ++dx) {
+				for (int dy = -1; dy <= 1; ++dy) {
+					int nx{ px + dx };
+					int ny{ py + dy };
+
+					if (nx >= 0 && nx < BOARD_SIZE && ny >= 0 && ny < BOARD_SIZE) {
+						if (grid[ny][nx] == CellState::Ship) {
+							isPlace = false;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return isPlace;
+}
+
+void Board::print() const {
+	for (int i = 0; i <= BOARD_SIZE; ++i) {
+		if (i == 0) {
+			std::cout << ' ';
+		}
+		else {
+			std::cout << i << ' ';
+		}
+	}
+	std::cout << '\n';
+	
 	for (int i = 0; i < BOARD_SIZE; ++i) {
+		std::cout << i << ' ';
 		for (int j = 0; j < BOARD_SIZE; ++j) {
-			std::cout << grid[i][j] << ' ';
+			switch (grid[i][j]) {
+				case CellState::Empty:
+					std::cout << "~ ";
+					break;
+
+				case CellState::Ship:
+					std::cout << "S ";
+					break;
+
+				case CellState::Miss:
+					std::cout << ". ";
+					break;
+
+				case CellState::Hit:
+					std::cout << "X ";
+					break;
+			}
 		}
 		std::cout << '\n';
 	}

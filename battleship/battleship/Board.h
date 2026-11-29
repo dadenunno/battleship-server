@@ -3,17 +3,30 @@
 #include <vector>
 #include <iostream>
 
+enum class CellState {
+	Empty,
+	Ship,
+	Miss,
+	Hit
+};
+
+enum class ShootResult {
+	Miss,
+	Hit,
+	Kill,
+	AlreadyShot,
+	OutOfBounds
+};
+
 const int BOARD_SIZE{ 10 };
 
 class Board {
-	std::vector<std::vector<char>> grid{};
+	std::vector<std::vector<CellState>> grid{};
+	// std::vector<std::vector<Ship>> ships{} <-- когда появится класс Ship
+	bool canPlace(int x, int y, int size, bool horizontal) const;
 
 public:
-	Board() : grid(BOARD_SIZE, std::vector<char>(BOARD_SIZE, '~')) {};
-	
-	bool place_ship(int x, int y, int size, bool horizontal);
+	Board() : grid(BOARD_SIZE, std::vector<CellState>(BOARD_SIZE, CellState::Empty)) {};
 
-	void print();
-
-	~Board();
+	void print() const;
 };
