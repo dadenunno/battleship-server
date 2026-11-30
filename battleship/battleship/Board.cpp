@@ -40,38 +40,55 @@ bool Board::canPlace(int x, int y, int size, bool horizontal) const {
 	return isPlace;
 }
 
+bool Board::placeShip(int x, int y, int size, bool horizontal) {
+	bool isPlace{ true };
+
+	if (canPlace(x, y, size, horizontal)) {
+		for (int i = 0; i < size; ++i) {
+			int cellx{ horizontal ? x + i: x };
+			int celly{ horizontal ? y : y + i };
+
+			grid[celly][cellx] = CellState::Ship;
+		}
+	}
+	else {
+		isPlace = false;
+	}
+
+	return isPlace;
+}
 void Board::print() const {
-	for (int i = 0; i <= BOARD_SIZE; ++i) {
-		if (i == 0) {
-			std::cout << ' ';
-		}
-		else {
-			std::cout << i << ' ';
-		}
+	std::cout << std::setw(4) << ' ';
+
+	for (int i = 0; i < BOARD_SIZE; ++i) {
+		std::cout << std::setw(3) << i + 1;
 	}
 	std::cout << '\n';
 	
 	for (int i = 0; i < BOARD_SIZE; ++i) {
-		std::cout << i << ' ';
+		std::cout << std::setw(2) << i + 1 << " |";
 		for (int j = 0; j < BOARD_SIZE; ++j) {
+			char symbol{};
 			switch (grid[i][j]) {
 				case CellState::Empty:
-					std::cout << "~ ";
+					symbol = '~';
 					break;
 
 				case CellState::Ship:
-					std::cout << "S ";
+					symbol = 'S';
 					break;
 
 				case CellState::Miss:
-					std::cout << ". ";
+					symbol = '.';
 					break;
 
 				case CellState::Hit:
-					std::cout << "X ";
+					symbol = 'X';
 					break;
 			}
+			std::cout << std::setw(3) << symbol;
 		}
-		std::cout << '\n';
+		std::cout << " |\n";
 	}
+	std::cout << '\n';
 }

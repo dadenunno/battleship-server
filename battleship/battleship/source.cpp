@@ -3,7 +3,13 @@
 using namespace std;
 
 int main() {
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+	setlocale(LC_ALL, "RU");
 	Board MyBoard;
 	MyBoard.print();
-	cout << MyBoard.place_ship(1, 1, 2, true);
+	// cout << MyBoard.canPlace(9, 8, 2, false); // private 
+	MyBoard.placeShip(1, 1, 2, true);
+	MyBoard.print();
+	MyBoard.placeShip(2, 1, 2, true);
 }

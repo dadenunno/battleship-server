@@ -2,6 +2,8 @@
 
 #include <vector>
 #include <iostream>
+#include <iomanip>
+#include <windows.h>
 
 enum class CellState {
 	Empty,
@@ -28,5 +30,6 @@ class Board {
 public:
 	Board() : grid(BOARD_SIZE, std::vector<CellState>(BOARD_SIZE, CellState::Empty)) {};
 
+	bool placeShip(int x, int y, int size, bool horizontal);
 	void print() const;
 };
