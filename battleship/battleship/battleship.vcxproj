@@ -25,6 +25,9 @@
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="source.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Ship.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
