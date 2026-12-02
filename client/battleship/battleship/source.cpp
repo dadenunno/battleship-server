@@ -10,6 +10,8 @@ int main() {
 	MyBoard.print();
 	// cout << MyBoard.canPlace(9, 8, 2, false); // private 
 	MyBoard.placeShip(1, 1, 2, true);
+	MyBoard.placeShip(1, 5, 4, false);
 	MyBoard.print();
-	MyBoard.placeShip(2, 1, 2, true);
+	// MyBoard.placeShip(2, 1, 2, true);
+	// test transfer
 }

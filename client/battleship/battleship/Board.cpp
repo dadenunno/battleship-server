@@ -43,17 +43,24 @@ bool Board::canPlace(int x, int y, int size, bool horizontal) const {
 bool Board::placeShip(int x, int y, int size, bool horizontal) {
 	bool isPlace{ true };
 
+	// Ship shp(size) {};
+
 	if (canPlace(x, y, size, horizontal)) {
 		for (int i = 0; i < size; ++i) {
 			int cellx{ horizontal ? x + i: x };
 			int celly{ horizontal ? y : y + i };
 
 			grid[celly][cellx] = CellState::Ship;
+			// добавление палубы в корабль 
+			// ..........................
 		}
 	}
 	else {
 		isPlace = false;
 	}
+
+	// добавление корабля в вектор ships
+	// ...............................
 
 	return isPlace;
 }
