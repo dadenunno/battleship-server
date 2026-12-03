@@ -1,4 +1,6 @@
+#include <iostream>
 #include "Board.h"
+#include "Ship.h"
 
 using namespace std;
 
@@ -14,4 +16,13 @@ int main() {
 	MyBoard.print();
 	// MyBoard.placeShip(2, 1, 2, true);
 	// test transfer
+
+
+	Ship myShip(4);
+	myShip.print();
+	myShip.addCell(1, 1);
+	myShip.addCell(1, 2);
+	myShip.addCell(1, 3);
+	myShip.addCell(1, 4);
+	myShip.print();
 }
