@@ -15,6 +15,7 @@ public:
 	int getSize();
 	int getHits();
 
+	void takeHit();
 	void addCell(int x, int y);
 	bool isSunk() const;
 	bool containsCell(int x, int y) const;

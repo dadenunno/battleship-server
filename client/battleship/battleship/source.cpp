@@ -18,11 +18,22 @@ int main() {
 	// test transfer
 
 
-	Ship myShip(4);
-	myShip.print();
-	myShip.addCell(1, 1);
-	myShip.addCell(1, 2);
-	myShip.addCell(1, 3);
-	myShip.addCell(1, 4);
-	myShip.print();
+	//Ship myShip(4);
+	//myShip.print();
+	//myShip.addCell(1, 1);
+	//myShip.addCell(1, 2);
+	//myShip.addCell(1, 3);
+	//myShip.addCell(1, 4);
+	//myShip.print();
+
+	// ---
+
+	MyBoard.shoot(1, 1);
+	ShootResult res{ MyBoard.shoot(2, 1) };
+	MyBoard.print();
+	if (res == ShootResult::Kill) {
+		std::cout << "Ship is kill!" << '\n';
+	}
+
+
 }

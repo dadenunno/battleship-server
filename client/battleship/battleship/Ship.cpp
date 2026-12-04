@@ -10,17 +10,22 @@ int Ship::getHits()
 	return hits;
 }
 
-//добавление клетки корабля
+void Ship::takeHit()
+{
+	++hits;
+}
+
+//РґРѕР±Р°РІР»РµРЅРёРµ РєР»РµС‚РєРё РєРѕСЂР°Р±Р»СЏ
 void Ship::addCell(int x, int y)
 {
 	cells.push_back({ x, y });
 }
-//проверка на потопленность
+//РїСЂРѕРІРµСЂРєР° РЅР° РїРѕС‚РѕРїР»РµРЅРЅРѕСЃС‚СЊ
 bool Ship::isSunk() const
 {
 	return hits == size;
 }
-//проверка наличия клетки в корабле
+//РїСЂРѕРІРµСЂРєР° РЅР°Р»РёС‡РёСЏ РєР»РµС‚РєРё РІ РєРѕСЂР°Р±Р»Рµ
 bool Ship::containsCell(int x, int y) const
 {
 	bool isFind{};
@@ -30,15 +35,14 @@ bool Ship::containsCell(int x, int y) const
 	return isFind;
 }
 
-
 void Ship::print() const 
 {
-	std::cout << "Корабль размером " << size << " | Попаданий: " << hits;
+	std::cout << "РљРѕСЂР°Р±Р»СЊ СЂР°Р·РјРµСЂРѕРј " << size << " | РџРѕРїР°РґР°РЅРёР№: " << hits;
 	if (isSunk()) 
-		std::cout << " ПОТОПЛЕН";
+		std::cout << " РџРћРўРћРџР›Р•Рќ";
 	std::cout << "\n";
 
-	std::cout << "Клетки: ";
+	std::cout << "РљР»РµС‚РєРё: ";
 	for (const std::pair<int,int>& i : cells)
 		std::cout << "(" << i.first << "," << i.second << ") ";
 	std::cout << "\n";

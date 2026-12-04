@@ -40,10 +40,20 @@ bool Board::canPlace(int x, int y, int size, bool horizontal) const {
 	return isPlace;
 }
 
+Ship* Board::findShip(int x, int y) {
+	Ship* result{};
+	for (int i = 0; i < ships.size() && !result; ++i) {
+		if (ships[i].containsCell(x,y)) {
+			result = &ships[i];
+		}
+	}
+	return result;
+}
+
 bool Board::placeShip(int x, int y, int size, bool horizontal) {
 	bool isPlace{ true };
 
-	// Ship shp(size) {};
+	Ship shp{ size };
 
 	if (canPlace(x, y, size, horizontal)) {
 		for (int i = 0; i < size; ++i) {
@@ -51,19 +61,17 @@ bool Board::placeShip(int x, int y, int size, bool horizontal) {
 			int celly{ horizontal ? y : y + i };
 
 			grid[celly][cellx] = CellState::Ship;
-			// добавление палубы в корабль 
-			// ..........................
+			shp.addCell(cellx, celly);
 		}
+		ships.push_back(shp);
 	}
 	else {
 		isPlace = false;
 	}
 
-	// добавление корабля в вектор ships
-	// ...............................
-
 	return isPlace;
 }
+
 void Board::print() const {
 	std::cout << std::setw(4) << ' ';
 
@@ -98,4 +106,46 @@ void Board::print() const {
 		std::cout << " |\n";
 	}
 	std::cout << '\n';
+}
+
+ShootResult Board::shoot(int x, int y) {
+	ShootResult shootresult{};
+
+	if (x < 0 || y < 0 || x >= BOARD_SIZE || y >= BOARD_SIZE) {
+		shootresult = ShootResult::OutOfBounds;
+	}
+	else {
+		switch (grid[y][x]) {
+		case CellState::Empty:
+			shootresult = ShootResult::Miss;
+			grid[y][x] = CellState::Miss;
+			break;
+
+		case CellState::Miss:
+			shootresult = ShootResult::AlreadyShot;
+			break;
+
+		case CellState::Hit:
+			shootresult = ShootResult::AlreadyShot;
+			break;
+
+		case CellState::Ship:
+			shootresult = ShootResult::Hit;
+			grid[y][x] = CellState::Hit;
+
+			// Находит корабль, по которому нанесли урон
+			Ship* curr{ findShip(x, y) };
+			// Проверяем, утонул ли он
+			if (curr) {
+				curr->takeHit();
+				if (curr->isSunk()) {
+					shootresult = ShootResult::Kill;
+				}	
+			}
+
+			break;
+		}
+	}
+
+	return shootresult;
 }
